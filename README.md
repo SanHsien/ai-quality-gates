@@ -144,3 +144,7 @@ python tools/install_cursor_global.py --trusted-github-owner <你的 GitHub owne
 ## 授權
 
 [MIT](LICENSE)
+
+---
+
+[![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/SanHsien)
