@@ -2,34 +2,34 @@
   "$comment": "每月依賴檢查用：已經看過、但這次不升的決定。deferredLatest 記下當時審視的版本，PyPI 一超過它就自動恢復提醒。",
   "deferrals": {
     "import-linter": {
-      "deferredLatest": "2.17",
-      "reviewed": "2026-11-21",
-      "revisit": "2026-12-02",
-      "reason": "Latest 2.17 passes Windows Python 3.12 import contracts (1 kept, 0 broken), lint and 125 tests on 2026-11-21; keep lock 2.14 until a coordinated lock update is verified across the supported Python/OS matrix."
+      "deferredLatest": "2.18",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Latest 2.18 passes the import contract (1 kept, 0 broken) in a temporary Windows venv together with the other latest dev tools on 2026-12-25. The declared range already allows it; keep the floor and leave lock movement to a coordinated uv.lock update."
     },
     "mutmut": {
-      "deferredLatest": "3.8.1",
-      "reviewed": "2026-11-02",
-      "revisit": "2026-12-02",
-      "reason": "Latest 3.8.1 installs in the temporary Windows venv and companion lint/tests pass, but mutation execution is unverified: WSL has no Linux distribution (exit -1). Keep lock 3.7.0 until Linux CI mutation verification is available."
+      "deferredLatest": "3.10.0",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Latest 3.10.0 installs next to the other latest dev tools in a temporary Windows venv, and lint and tests pass there on 2026-12-25. Mutation execution is still unverified: it needs Linux and this machine has no Linux distribution. Keep the lock until Linux CI mutation verification is available."
     },
     "mypy": {
-      "deferredLatest": "2.4.1",
-      "reviewed": "2026-11-02",
-      "revisit": "2026-12-02",
-      "reason": "Latest 2.4.1 passes strict typing for 21 source files, lint and 125 tests on Windows Python 3.12; keep lock 2.3.1 until a coordinated lock update is verified across the supported Python/OS matrix."
+      "deferredLatest": "2.5.0",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Latest 2.5.0 passes strict typing for 21 source files in a temporary Windows venv together with the other latest dev tools on 2026-12-25. The declared range already allows it; keep the floor and leave lock movement to a coordinated uv.lock update."
     },
     "ruff": {
-      "deferredLatest": "0.17.6",
-      "reviewed": "2026-11-21",
-      "revisit": "2026-12-02",
-      "reason": "Latest 0.17.6 passes format, lint and 125 tests in a temporary Windows Python 3.12 venv on 2026-11-21 (0.17.4-0.17.6 change no E9 rule; F changes are F601/F602 performance, an F823 false-negative fix and an F841 exemption); retain floor 0.16 and lock 0.17.2 because floor compatibility has not been independently verified by a full gate."
+      "deferredLatest": "0.17.8",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Latest 0.17.8 passes format and lint in a temporary Windows venv together with the other latest dev tools on 2026-12-25. The declared range already allows it; keep the floor and leave lock movement to a coordinated uv.lock update."
     },
     "coverage": {
-      "deferredLatest": "7.17.4",
-      "reviewed": "2026-11-21",
-      "revisit": "2026-12-02",
-      "reason": "Latest 7.17.4 passes 125 tests with 97.98% branch-aware coverage in a temporary Windows Python 3.12 venv on 2026-11-21; retain floor 7.16 and lock 7.17.0 because floor compatibility has not been independently verified by a full gate."
+      "deferredLatest": "7.18.0",
+      "reviewed": "2026-12-25",
+      "revisit": "2027-01-25",
+      "reason": "Latest 7.18.0 passes the full test suite with branch coverage in a temporary Windows venv together with the other latest dev tools on 2026-12-25. The declared range already allows it; keep the floor and leave lock movement to a coordinated uv.lock update."
     },
     "hatchling": {
       "deferredLatest": "1.33.0",
