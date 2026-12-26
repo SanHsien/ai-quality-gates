@@ -23,7 +23,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: ubuntu-latest
+          - os: windows-latest
             python-version: "3.11"
           - os: windows-latest
             python-version: "3.14"
@@ -45,18 +45,12 @@ jobs:
 
       - name: Sync locked dependencies
         env:
-          UV_PROJECT_ENVIRONMENT: ${{ runner.os == 'Windows' && '.venv' || '.venv-linux' }}
+          UV_PROJECT_ENVIRONMENT: .venv
         run: uv sync --frozen --python ${{ matrix.python-version }}
 
       - name: Canonical Windows gate
-        if: runner.os == 'Windows'
         shell: pwsh
         run: pwsh -NoProfile -File tools/dev_check.ps1
-
-      - name: Canonical Linux gate
-        if: runner.os == 'Linux'
-        shell: bash
-        run: bash tools/dev_check.sh
 
       - name: Upload quantitative evidence
         if: always()

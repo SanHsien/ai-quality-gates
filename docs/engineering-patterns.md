@@ -20,7 +20,7 @@
 
 ## 採納的成熟做法
 
-- Windows PowerShell 是主要本機入口，Ubuntu CI 補足 Unix-only 工具。
+- Windows PowerShell 是主要本機入口，CI 也在 Windows 跑；只有不支援原生 Windows 的變異測試留在 Ubuntu runner。
 - Quick 與 Full 分流，昂貴驗證不阻塞每次迭代。
 - workflow 使用最小 permissions、concurrency、timeout 與可重現 lockfile。
 - 產生機械可讀 evidence，不只輸出「綠燈」。

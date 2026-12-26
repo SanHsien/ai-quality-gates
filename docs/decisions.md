@@ -1,5 +1,11 @@
 # 設計決策
 
+## 2026-12-26：CI 只在 Windows 跑
+
+維護者只使用 Windows（2026-12-22 決定不維護 macOS 與 Linux）。Ubuntu 的 `dev_check.sh` 已移出 CI，Windows 用最低版 Python 3.11 與最新版 3.14 各跑一次；變異測試因為 mutmut 不支援原生 Windows，仍在 Ubuntu runner 跑。
+
+**重審條件**：要在 Linux 或 macOS 上實際使用時。
+
 ## 2026-11-02：依賴複審維持下限與鎖檔
 
 開工時工作樹乾淨，HEAD 為 `c3d42ab5c93e944d8898049f97dca4a83f0dace1`。即時 PyPI 查詢確認 mutmut 3.8.1、mypy 2.4.1、ruff 0.17.3 超過既有 `deferredLatest`，兩組中期複審項目的觸發條件成立；import-linter 仍為 2.15、coverage 仍為 7.17.0。strict 檢查另指出 hatchling 1.33.0、pytest 9.2.0，合併實測後記錄延後理由，沒有為了綠燈提高宣告下限。
