@@ -13,3 +13,4 @@ mutants/
 *.egg-info/
 loop-state/*
 !loop-state/README.md
+dependency-freshness-report.md
