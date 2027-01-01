@@ -26,22 +26,22 @@
       "reason": "Latest 0.17.8 passes format and lint in a temporary Windows venv together with the other latest dev tools on 2026-12-25. The declared range already allows it; keep the floor and leave lock movement to a coordinated uv.lock update."
     },
     "coverage": {
-      "deferredLatest": "7.18.0",
-      "reviewed": "2026-12-25",
-      "revisit": "2027-01-25",
-      "reason": "Latest 7.18.0 passes the full test suite with branch coverage in a temporary Windows venv together with the other latest dev tools on 2026-12-25. The declared range already allows it; keep the floor and leave lock movement to a coordinated uv.lock update."
+      "deferredLatest": "7.18.1",
+      "reviewed": "2027-01-02",
+      "revisit": "2027-02-02",
+      "reason": "The lock now uses 7.18.1. The Windows Python 3.11 run passed all 125 tests with 97.98% branch-inclusive coverage. Keep the >=7.16,<8 tooling floor while the gate works across these releases."
     },
     "hatchling": {
       "deferredLatest": "1.33.0",
-      "reviewed": "2026-11-02",
-      "revisit": "2026-12-02",
-      "reason": "Latest 1.33.0 builds both wheel and sdist; lint and 125 tests pass in the temporary Windows Python 3.12 venv. Retain floor 1.32 and lock 1.32.0 pending a coordinated build-tool lock update and supported Python/OS matrix verification."
+      "reviewed": "2027-01-02",
+      "revisit": "2027-02-02",
+      "reason": "The lock now uses 1.33.0. The current >=1.32,<2 build contract permits it. The Windows 3.11 wheel and sdist builds passed with 1.33.0. Keep 1.32 as a supported minimum until a newer build feature is required."
     },
     "pytest": {
       "deferredLatest": "9.2.0",
-      "reviewed": "2026-11-02",
-      "revisit": "2026-12-02",
-      "reason": "Latest 9.2.0 passes all 125 tests, coverage and lint in the temporary Windows Python 3.12 venv; retain floor 9.1 and lock 9.1.1 pending a coordinated lock update verified across the supported Python/OS matrix."
+      "reviewed": "2027-01-02",
+      "revisit": "2027-02-02",
+      "reason": "The lock now uses 9.2.0. All 125 tests pass on Windows Python 3.11 and 3.14. Retain the >=9.1,<10 range while tests work with both minor versions."
     }
   }
 }

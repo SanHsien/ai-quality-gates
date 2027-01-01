@@ -63,3 +63,9 @@ Loop Engineering 的價值在可持續的反饋與狀態，不在無限重試。
 5. **特徵比對細節**：`FAILED`／`ERROR` 行取 ` - ` 之前的測試 id（訊息可能含浮動內容）；耗時必須帶單位才算（`in 0.52s`、`Took 0min`，`Found 2 errors in 5 files` 不受影響），pytest 的 `(0:01:03)` 一併去除；清空後退回 `exit <code>`，不退回原文。
 
 已知限制：unittest 的 `FAILED (failures=1)` 沒有測試 id，特徵只剩該字串，因此不同測試的失敗會被視為相同失敗；用 pytest 作驗證指令時不受影響。另外，`timeout after 30s` 與 `timeout after 60s` 會判為相同（末行 fallback 把帶單位的數字當耗時），後果是提早停下來給人看，方向安全。
+
+## 2027-01-02 Windows 開發工具與相容下限
+
+- 先前路線圖寫的單一到期日已過期。七項工具的複審日期不同，之後只在[延後紀錄](../.github/dependency-deferrals.json)維護。此次複審 hatchling 和 pytest，另處理 PyPI 已有新版的 coverage。
+- 使用 CI 允許的 uv 0.14.0，以指定套件的方式更新鎖檔。hatchling 從 1.32.0 升至 1.33.0，pytest 從 9.1.1 升至 9.2.0，coverage 從 7.17.0 升至 7.18.1。與 PyPI 比對 123 筆發行檔的 SHA-256。鎖檔格式維持 revision 5，其餘套件和相容下限不變。
+- Windows Python 3.11 使用凍結鎖檔安裝，125 項測試通過，含分支覆蓋率 97.98%。以該環境的 hatchling 建置 wheel 與原始碼套件成功。Python 3.14 快速檢查同樣通過 125 項。未調整品質門檻或啟用自動迴圈。
