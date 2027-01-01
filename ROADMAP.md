@@ -14,7 +14,7 @@ Python 參考實作的品質閘門：可執行規格、覆蓋率與 mutation 門
 ## 中期：等條件成立再做
 | 項目 | 觸發條件 | 驗收方式 | 建議執行者 | 證據 |
 | --- | --- | --- | --- | --- |
-| 複審開發工具的相容下限 | [依賴延後紀錄](.github/dependency-deferrals.json)中任一 `revisit` 到期，或 Dependency freshness 因 PyPI 超過 `deferredLatest` 而提醒。日期需手動核對 | 調高下限前以最低版本跑完整檢查，核對 `uv lock --check`。mutmut 另需專案指定的 mutation job。保留下限則記錄已驗版本、日期與理由 | Codex | [工具版本與鎖檔驗收](docs/decisions.md#2027-01-02-windows-開發工具與相容下限) |
+| 複審開發工具的相容下限 | [依賴延後紀錄](.github/dependency-deferrals.json)中任一 `revisit` 到期，或 Dependency freshness 因 PyPI 超過 `deferredLatest` 而提醒。日期需手動核對 | 調高下限前以最低版本跑完整檢查，核對 `uv lock --check`。pytest 與 mutmut 必須一起通過現有 mutation job，見 [9.2.0 的失敗](https://github.com/SanHsien/ai-quality-gates/actions/runs/53178321425/job/164676490696)。保留下限則記錄已驗版本、日期與理由 | Codex | [工具版本與鎖檔驗收](docs/decisions.md#2027-01-02-windows-開發工具與相容下限) |
 | 啟用排程化的 loop（`loop-policy.toml` `enabled = true`） | 一次手動 maker → checker → state → stop 全路徑實跑成功，且 `loop_runner` 兩項取捨已落地（見 `docs/decisions.md` 2026-10-30） | 手動實跑紀錄（指令與輸出）寫進 `docs/loop-engineering.md`；`tools/check_loop_policy.py` 綠 | 維護者 | `docs/decisions.md:15-17`；`loop-policy.toml` |
 
 ## 刻意不做

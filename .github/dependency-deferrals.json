@@ -41,7 +41,7 @@
       "deferredLatest": "9.2.0",
       "reviewed": "2027-01-02",
       "revisit": "2027-02-02",
-      "reason": "The lock now uses 9.2.0. All 125 tests pass on Windows Python 3.11 and 3.14. Retain the >=9.1,<10 range while tests work with both minor versions."
+      "reason": "Keep the Windows-compatible >=9.1,<10 declaration and lock 9.1.1. Windows tests passed at 9.2.0, but mutmut 3.7.0 still reads item._nodeid and failed during collection on that version (Actions job 164676490696). Verify the shared lock against both gates before advancing pytest again."
     }
   }
 }

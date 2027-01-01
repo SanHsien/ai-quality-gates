@@ -69,3 +69,7 @@ Loop Engineering 的價值在可持續的反饋與狀態，不在無限重試。
 - 先前路線圖寫的單一到期日已過期。七項工具的複審日期不同，之後只在[延後紀錄](../.github/dependency-deferrals.json)維護。此次複審 hatchling 和 pytest，另處理 PyPI 已有新版的 coverage。
 - 使用 CI 允許的 uv 0.14.0，以指定套件的方式更新鎖檔。hatchling 從 1.32.0 升至 1.33.0，pytest 從 9.1.1 升至 9.2.0，coverage 從 7.17.0 升至 7.18.1。與 PyPI 比對 123 筆發行檔的 SHA-256。鎖檔格式維持 revision 5，其餘套件和相容下限不變。
 - Windows Python 3.11 使用凍結鎖檔安裝，125 項測試通過，含分支覆蓋率 97.98%。以該環境的 hatchling 建置 wheel 與原始碼套件成功。Python 3.14 快速檢查同樣通過 125 項。未調整品質門檻或啟用自動迴圈。
+
+### 同日修正 pytest 鎖定版本
+
+Windows Python 3.11、3.14 的工作都通過。後續[突變測試工作](https://github.com/SanHsien/ai-quality-gates/actions/runs/53178321425/job/164676490696)在收集統計時失敗。mutmut 3.7.0 存取 pytest 9.2.0 已沒有的 `item._nodeid`。鎖檔只將 pytest 還原至 9.1.1，與原始基準逐欄相同。保留 coverage 7.18.1 和 hatchling 1.33.0，測試門檻及工作流程不變。
